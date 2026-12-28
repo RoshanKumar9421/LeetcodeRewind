@@ -3,7 +3,7 @@ export async function downloadImage(node, username) {
   const canvas = await window.html2canvas(node, {
     scale: 2,
     backgroundColor: "#141414",
-    windowWidth: 1920, // always use the full desktop layout
+    windowWidth: 1920, 
     onclone: (doc, clone) => {
       clone.classList.add("capture");
       doc.querySelectorAll("svg").forEach((svg) => {
