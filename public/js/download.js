@@ -1,9 +1,12 @@
 export async function downloadImage(node, username) {
-  if (!window.html2canvas) throw new Error("html2canvas didn't load. Check your internet or Brave Shields.");
+  if (!window.html2canvas) throw new Error("html2canvas didn't load.");
   const canvas = await window.html2canvas(node, {
-    scale: 2,
-    backgroundColor: "#141414",
-    windowWidth: 1920, 
+    scale: 1,             
+    imageTimeout: 3000,   
+    backgroundColor: "#0f1318",
+    windowWidth: 1920,
+    logging: false,
+    ignoreElements: (el) => el.id === "tip",
     onclone: (doc, clone) => {
       clone.classList.add("capture");
       doc.querySelectorAll("svg").forEach((svg) => {
@@ -17,7 +20,7 @@ export async function downloadImage(node, username) {
   if (!blob) throw new Error("The browser couldn't create the PNG.");
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = `${username}-leetcode-rewind.png`;
+  link.download = `${username}-codeforces-rewind.png`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
